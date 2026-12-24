@@ -1,0 +1,60 @@
+file,variable,description,values
+Participant,Sub_ID,"Study ID, assigned in ascending order of the raw Gorilla participant ID",1001 to 1682
+Participant,block,Picture set the participant was assigned to,1 to 10
+Participant,age,Age in years; a typed age below 18 is set to missing,number; blank = not given
+Participant,gender,Gender,"woman, man, non-binary, prefer not to answer"
+Participant,hispanic,Hispanic or Latino origin,"yes, no, prefer not to answer"
+Participant,race_*,"Race, one column per option (select all that apply)","1 = selected, 0 = not selected"
+Participant,education,Highest education,text label
+Participant,attentiveness,Self-reported attentiveness at the end of the session,"1 = generally answered at random, 2 = not fully focused throughout, 3 = focused for at least the majority"
+Participant,session_min,Minutes from consent to the last End Questions answer,minutes
+Participant,"task1_min, task2_min","Minutes from the first to the last event of each task (instructions, practice, and break included)",minutes
+Participant,"task1_n_pictures, task2_n_pairs",Number of scored pictures (of 50) and pairs (of 30) with data,count
+Participant,"attn1_response, attn1_pass",Task 1 attention check: answer on the ambiguity item; pass = answered 3,1 to 9; pass 1 or 0
+Participant,"attn2_response, attn2_pass",Task 2 attention check: answer on the negativity-change item; pass = answered -3,-4 to +4; pass 1 or 0
+Participant,excl_failed_both_checks,Failed both attention checks,1 = yes
+Participant,excl_session_under_15_min,session_min below 15,1 = yes
+Participant,excl_answered_at_random,attentiveness = 1,1 = yes
+Participant,excluded,Meets at least one of the three exclusion rules; excluded participants are in this file only,1 = excluded from every other file
+Task1_Pictures,"Sub_ID, block",As in Participant,
+Task1_Pictures,trial,Position of the picture in the fixed order of the picture set,1 to 50
+Task1_Pictures,stimulus_id,Picture,"T001_N to T100_H (N neutral, M moderate, H high); F001_O to F100_V (O origin, V variant)"
+Task1_Pictures,set_id,Scene the picture belongs to,"T001 to T100 (triplets), F001 to F100 (filler pairs)"
+Task1_Pictures,image_type,Version of the scene,"neutral, moderate, high, origin, variant"
+Task1_Pictures,level,Intensity level of a triplet picture,"0 = neutral, 1 = moderate, 2 = high; blank for fillers"
+Task1_Pictures,category,Content category,"Environmental, Injury, Objects, Social, Filler"
+Task1_Pictures,cue_quadrant,Quadrant in which the scene changes across versions,"TL, TR, BL, BR"
+Task1_Pictures,quadrant_corrected,"The cue quadrant of this set was corrected after checking the images and the clicks (T010, T030, T050, F041)","1 = corrected, 0 = as shown in Gorilla"
+Task1_Pictures,negativity,How negative does this situation feel?,1 (not at all) to 9 (extremely)
+Task1_Pictures,arousal,How arousing does this situation feel?,1 (not at all) to 9 (extremely)
+Task1_Pictures,controllability,How easily can this situation be influenced?,1 (not at all) to 9 (extremely)
+Task1_Pictures,reappraisal,How easy would it be to interpret this situation in a different way?,1 (not at all) to 9 (extremely)
+Task1_Pictures,ambiguity,How ambiguous is this situation?,1 (not at all) to 9 (extremely)
+Task1_Pictures,disengagement,How much does this situation make you want to disengage from it? (Gorilla tag: engagement; higher = stronger wish to disengage; not reverse-scored),1 (not at all) to 9 (extremely)
+Task1_Pictures,authenticity,How authentic does this situation look?,1 (not at all) to 9 (extremely)
+Task1_Pictures,rating_screen_ms,"Total time on the rating screen until Next was clicked, summed over submissions (one value per picture, not per item)",ms
+Task1_Pictures,n_submissions,Times the rating screen was submitted; the last submission is kept,1 or more
+Task2_Pairs,"Sub_ID, block, set_id, category, cue_quadrant, quadrant_corrected",As in Task1_Pictures,
+Task2_Pairs,trial,Position of the pair in the fixed order of the picture set,1 to 30
+Task2_Pairs,pair_id,Pair,"T001_ML (moderate then neutral), T001_MH (moderate then high), F001_OV (origin then variant)"
+Task2_Pairs,pair_type,Type of pair,"moderate_to_neutral, moderate_to_high, filler"
+Task2_Pairs,clicked_quadrant,Quadrant the participant clicked,"TL, TR, BL, BR"
+Task2_Pairs,loc_correct,clicked_quadrant equals the (corrected) cue_quadrant,"1 = correct, 0 = incorrect"
+Task2_Pairs,"negativity_change, arousal_change",Second picture compared with the first,"-4 (much less) to +4 (much more), 0 = no difference"
+Task2_Pairs,"negativity_intended_sign, arousal_intended_sign","The change rating has the designed sign (below 0 for moderate_to_neutral, above 0 for moderate_to_high)","1 = yes, 0 = no; blank for fillers"
+Task2_Pairs,no_difference,negativity_change is exactly 0,"1 = yes, 0 = no"
+Task2_Pairs,click_ms,Time from the click screen appearing to the quadrant click,ms
+Task2_Pairs,"rating_screen_ms, n_submissions",As in Task1_Pictures,
+Task1_ByPicture,(one sheet per rating),"One column per picture, one rating per row, no participant ID; columns ordered T001_N, T001_M, T001_H, ..., F100_O, F100_V",ratings 1 to 9; empty cells pad shorter columns
+Task2_ByPair,"(sheets negativity_change, arousal_change, loc_correct)","One column per pair, one value per row, no participant ID; columns ordered T001_ML, T001_MH, ..., F100_OV",change ratings -4 to +4; loc_correct 1 or 0
+PairSummary,"pair_id, set_id, pair_type, category, cue_quadrant, quadrant_corrected",As in Task2_Pairs; one row per pair,
+PairSummary,"first_picture, second_picture","The two pictures of the pair, in the order shown in Task 2",stimulus_id
+PairSummary,"task1_first_*, task1_second_*","Task 1 ratings of each picture: number of raters, mean, and SD of negativity and arousal",
+PairSummary,"task1_negativity_diff, task1_arousal_diff",Task 1 mean of the second picture minus the mean of the first picture (between-person difference),scale points
+PairSummary,task2_n,Number of participants who judged the pair in Task 2,count
+PairSummary,"task2_*_change_mean, task2_*_change_sd",Mean and SD of the Task 2 change ratings (within-person change),scale points
+PairSummary,"task2_*_n_intended_sign, task2_*_prop_intended_sign",Number and proportion of participants whose change rating has the designed sign,blank for fillers
+PairSummary,"task2_n_no_difference, task2_prop_no_difference",Number and proportion of participants who answered 0 on negativity change,
+PairSummary,"task2_loc_n_correct, task2_loc_accuracy",Number and proportion of correct quadrant clicks,
+Task1_Long_Triplets,"Sub_ID, set_id, level, category, negativity, arousal","Triplet pictures only, one row per participant x picture, for the bank-level mixed model",As in Task1_Pictures
+Task2_Long,"Sub_ID, pair_id, pair_type, trial, loc_correct","One row per participant x pair, for the localization model",As in Task2_Pairs
