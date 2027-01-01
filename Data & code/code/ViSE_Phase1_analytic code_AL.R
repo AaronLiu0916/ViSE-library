@@ -82,7 +82,7 @@ jzs_bf10 <- function(t, n_eff, df) {
   }
   integrate(integrand, lower = 0, upper = Inf, rel.tol = 1e-10)$value / (1 + t^2 / df)^(-(df + 1) / 2)
 }
-jzs_bf10(t = 2.03, n_eff = 80, df = 79)                     # 0.86 d
+jzs_bf10(t = 2.03, n_eff = 80, df = 79)                     # 0.86
 
 # 0.6 Helper: two versions of a scene, rated by different participants ------
 # Welch's t test and Hedges's g with its 95% CI.
@@ -570,13 +570,13 @@ report("Within-Person Change Ratings", paste0("in moderate-to-low pairs (", b_te
 report("Within-Person Change Ratings", paste0("in moderate-to-high pairs (", b_text(arousal_change_model, "pair_typemoderate_to_high"), "), and the mean change"))
 report("Within-Person Change Ratings", paste0("slightly above zero (", b_text(arousal_change_model, "pair_typefiller")))
 
-# 4.2 Within pairs: one-sample t tests, d, BF10, intended sign --------------
-# d = M / SD of the change ratings. Intended direction: below 0 for
-# moderate-to-low pairs, above 0 for moderate-to-high pairs.
+# 4.2 Within pairs: one-sample t tests, Hedges's g, BF10, intended sign -----
+# g = M / SD of the change ratings, with the small-sample correction.
+# Intended direction: below 0 for moderate-to-low pairs, above 0 for moderate-to-high pairs.
 change_tests <- task2 %>%
   dplyr::group_by(pair_id, set_id, pair_type) %>%
   dplyr::summarise(n = dplyr::n(),
-                   negativity_mean = mean(negativity_change), negativity_d = mean(negativity_change) / sd(negativity_change),
+                   negativity_mean = mean(negativity_change), negativity_g = effectsize::hedges_g(negativity_change, mu = 0)$Hedges_g,
                    negativity_t = unname(t.test(negativity_change)$statistic), negativity_p = t.test(negativity_change)$p.value,
                    arousal_mean = mean(arousal_change), arousal_p = t.test(arousal_change)$p.value,
                    n_intended = sum(negativity_intended_sign), prop_intended = mean(negativity_intended_sign), .groups = "drop") %>%
@@ -591,9 +591,9 @@ cat("[filter] triplet pairs:", dim(triplet_change), "\n")   # 200 x 16
 change_low    <- triplet_change %>% dplyr::filter(pair_type == "moderate_to_neutral")
 change_high   <- triplet_change %>% dplyr::filter(pair_type == "moderate_to_high")
 change_filler <- change_tests %>% dplyr::filter(pair_type == "filler")
-report("Within-Person Change Ratings", sprintf("in %d of the 100 moderate-to-low pairs (median d = %.2f) and in %d of the 100 moderate-to-high pairs (median d = %.2f)",
-                                               sum(change_low$negativity_significant), median(change_low$negativity_d),
-                                               sum(change_high$negativity_significant), median(change_high$negativity_d)))
+report("Within-Person Change Ratings", sprintf("in %d of the 100 moderate-to-low pairs (median g = %.2f) and in %d of the 100 moderate-to-high pairs (median g = %.2f)",
+                                               sum(change_low$negativity_significant), median(change_low$negativity_g),
+                                               sum(change_high$negativity_significant), median(change_high$negativity_g)))
 report("Within-Person Change Ratings", sprintf("in %d moderate-to-low and %d moderate-to-high pairs", sum(change_low$arousal_significant), sum(change_high$arousal_significant)))
 report("Within-Person Change Ratings", sprintf("%d showed evidence for a change in negativity (BF10 > 3), and %d showed evidence for no change (BF10 < 1/3)",
                                                sum(change_filler$negativity_bf10 > bf_difference), sum(change_filler$negativity_bf10 < bf_none)))
